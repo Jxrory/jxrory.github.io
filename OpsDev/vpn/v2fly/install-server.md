@@ -1,4 +1,4 @@
-# V2Fly(V2ray)
+# V2Fly(V2ray) - server
 
 ## 安装
 
@@ -16,6 +16,8 @@ chmod +x /usr/local/v2ray/v2ray
 ```
 
 ## 服务端配置
+
+一个简单的 `vmess` 协议配置
 
 ```json
 {
@@ -87,55 +89,6 @@ systemctl start v2ray
 systemctl status v2ray
 ```
 
-## 客户端配置
-
-```json
-{
-  "inbounds": [
-    {
-      "port": 1080, // SOCKS 代理端口，在浏览器中需配置代理并指向这个端口
-      "listen": "127.0.0.1",
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
-    }
-  ],
-  "outbounds": [
-    {
-      "protocol": "vmess",
-      "settings": {
-        "vnext": [
-          {
-            "address": "xx.xx.xx.xx", // 服务器地址，请修改为你自己的服务器 ip 或域名
-            "port": 6666, // 服务器端口
-            "users": [
-              {
-                "id": "b831381d-6324-4d53-ad4f-8cda48b30811"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "protocol": "freedom",
-      "tag": "direct"
-    }
-  ],
-  "routing": {
-    "domainStrategy": "IPOnDemand",
-    "rules": [
-      {
-        "type": "field",
-        "ip": ["geoip:private"],
-        "outboundTag": "direct"
-      }
-    ]
-  }
-}
-```
-
-### 参考
+## 参考
 
 - [官网：https://www.v2fly.org](https://www.v2fly.org)
